@@ -1,80 +1,61 @@
 import React from "react";
-import { Newsreader, JetBrains_Mono, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
+import CustomCursor from "@/components/CustomCursor";
+import PageTransition from "@/components/PageTransition";
+import ThemeToggle from "@/components/ThemeToggle";
+import ScrollRestoration from "@/components/ScrollRestoration";
+import ResumeModal from "@/components/ResumeModal/ResumeModal";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { SITE_URL } from "@/config/site";
-import { Metadata } from "next";
-import Navbar from "@/components/Navbar/Navbar";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-newsreader",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jetbrains-mono",
-});
-
-const barlowCondensed = Barlow_Condensed({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-barlow-condensed",
-});
-
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    template: "%s | Abhinav Gupta",
-    default: "Abhinav Gupta | Software Development Engineer",
-  },
+export const metadata = {
+  metadataBase: new URL("https://abhinavgupta.dev"),
+  title: "Abhinav Gupta | Full Stack Developer — React & Java Spring Boot",
   description:
-    "Engineering portfolio and technical specification drawings of Abhinav Gupta. Java 21, Spring Boot, Kafka, and distributed data systems.",
+    "Portfolio of Abhinav Gupta, a Full Stack Developer specializing in React, Next.js, Java Spring Boot, REST APIs and modern web engineering.",
   keywords: [
-    "Software Development Engineer",
-    "Java 21",
+    "Full Stack Developer",
+    "React",
+    "Java",
     "Spring Boot",
-    "Kafka",
-    "Neo4j",
-    "Distributed Systems",
+    "Next.js",
+    "Portfolio",
+    "Software Engineer",
     "Abhinav Gupta",
   ],
   authors: [{ name: "Abhinav Gupta" }],
-  icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
-  },
+  icons: { icon: "/logo.png" },
   openGraph: {
-    title: "Abhinav Gupta | Software Development Engineer",
+    title: "Abhinav Gupta | Full Stack Developer",
     description:
-      "Engineering portfolio and technical drawing specifications for Abhinav Gupta. Java 21, Spring Boot, Kafka, and distributed systems.",
-    url: SITE_URL,
-    siteName: "Abhinav Gupta Specification Set",
+      "Portfolio of Abhinav Gupta — React, Next.js, Java Spring Boot, REST APIs.",
+    url: "https://abhinavgupta.dev",
+    siteName: "Abhinav Gupta Portfolio",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Abhinav Gupta — Full Stack Developer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abhinav Gupta | Software Development Engineer",
+    title: "Abhinav Gupta | Full Stack Developer",
     description:
-      "Engineering portfolio and technical drawings — Java 21, Spring Boot, Kafka, and distributed systems.",
+      "Portfolio of Abhinav Gupta — React, Next.js, and Java Spring Boot.",
+    images: ["/og-image.png"],
   },
 };
 
-import Footer from "@/components/DrawingSheet/Footer";
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${newsreader.variable} ${jetbrainsMono.variable} ${barlowCondensed.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <meta name="theme-color" content="#050508" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -82,27 +63,32 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Abhinav Gupta",
-              url: SITE_URL,
+              url: "https://abhinavgupta.dev",
               sameAs: [
                 "https://github.com/ABHINAVX03",
                 "https://www.linkedin.com/in/abhinav-gupta-367369167/",
               ],
-              jobTitle: "Software Development Engineer",
-              alumniOf: [
-                "Indian Institute of Information Technology Vadodara",
-                "Guru Gobind Singh Indraprastha University",
-              ],
+              jobTitle: "Full Stack Developer",
+              worksFor: {
+                "@type": "Organization",
+                name: "Freelance",
+              },
             }),
           }}
         />
       </head>
       <body>
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-        <Navbar />
-        <main id="main-content">{children}</main>
-        <Footer />
+        <ScrollRestoration />
+        <CustomCursor />
+        <div className="bg-grid" aria-hidden="true" />
+        <div className="bg-orb bg-orb-1" aria-hidden="true" />
+        <div className="bg-orb bg-orb-2" aria-hidden="true" />
+        <div className="bg-orb bg-orb-3" aria-hidden="true" />
+        <div className="shell-controls" aria-label="Portfolio controls">
+          <ThemeToggle />
+        </div>
+        <PageTransition>{children}</PageTransition>
+        <ResumeModal />
         <Analytics />
         <SpeedInsights />
       </body>
